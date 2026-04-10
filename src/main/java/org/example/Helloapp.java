@@ -1,13 +1,10 @@
 public class HelloApp {
     public static void main(String[] args) {
 
-        // Check if any command-line argument is provided
-        if (args.length > 0) {
-            String name = args[0];
-            System.out.println("Hello, " + name + "!");
-        } else {
-            // Default message if no argument is passed
-            System.out.println("Hello, World!");
-        }
+        // Assign name based on argument availability
+        String name = (args.length > 0) ? args[0] : "World";
+
+        // Display greeting
+        System.out.println("Hello, " + name + "!");
     }
 }
