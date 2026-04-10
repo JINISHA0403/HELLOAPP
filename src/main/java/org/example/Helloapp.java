@@ -1,18 +1,22 @@
 public class HelloApp {
     public static void main(String[] args) {
 
-        String names;
+        StringBuilder names = new StringBuilder();
 
-        // Check if arguments are provided
-        if (args.length > 0) {
-            // Join all names with comma and space
-            names = String.join(", ", args);
+        // Check if no arguments are provided
+        if (args.length == 0) {
+            names.append("World");
         } else {
-            // Default value
-            names = "World";
+            // Enhanced for loop to iterate through arguments
+            for (String name : args) {
+                if (names.length() > 0) {
+                    names.append(", ");
+                }
+                names.append(name);
+            }
         }
 
         // Display greeting
-        System.out.println("Hello, " + names + "!");
+        System.out.println("Hello, " + names.toString() + "!");
     }
 }
